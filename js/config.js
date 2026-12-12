@@ -25,7 +25,7 @@ export const CONFIG = deepFreeze({
     coaching: csvByGid("1104620339"),
     media: csvByGid("650453827"),
   },
-  FORMSPREE_ENDPOINT: "https://formspree.io/f/YOUR_FORM_ID",
+  FORMSPREE_ENDPOINT: "https://formspree.io/f/mdezevqq",
   IMAGEKIT_TRANSFORM: {
     hosts: ["ik.imagekit.io"], // add your custom ImageKit domain here, if any
     widths: [400, 800, 1200],
