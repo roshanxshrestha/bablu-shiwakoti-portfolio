@@ -1,0 +1,49 @@
+:root {
+    /* Palette: editorial white and alabaster, charcoal ink, belt accents used sparingly */
+    --paper: #FFFFFF;
+    --surface: #F7F6F3;
+    --ink: #111315;
+    --slate: #374151;
+    --line: #E5E5E5;
+    --border-soft: rgba(17, 19, 21, .08);
+    --border-firm: rgba(17, 19, 21, .16);
+    --crimson: #C8102E;
+    --crimson-dark: #A50D25;
+    --blue: #0047AB;
+    --gold: #C9A227;
+    --stats-bg: #111315;
+    --stats-label: #A8AEB6;
+    --stats-rule: rgba(255, 255, 255, .14);
+
+    --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+    --font-body: "Inter", system-ui, sans-serif;
+    --text-sm: .875rem;
+    --text-md: 1rem;
+    --text-lg: 1.1875rem;
+    --text-h3: 1.625rem;
+    --text-h2: clamp(2.25rem, 5vw, 3.5rem);
+    --text-h1: clamp(3rem, 11vw, 8.5rem);
+    --tracking-display: -0.02em;
+    --tracking-kicker: .14em;
+    --leading-body: 1.65;
+
+    --space-1: .5rem;
+    --space-2: 1rem;
+    --space-3: 1.5rem;
+    --space-4: 2.5rem;
+    --space-5: 4rem;
+    --space-section: clamp(4.5rem, 10vw, 8rem);
+    --radius: 2px;
+    --shadow-hover: 0 2px 4px rgba(17, 19, 21, .05), 0 18px 36px -16px rgba(17, 19, 21, .28);
+    --shadow-frame: 0 24px 48px -24px rgba(17, 19, 21, .35);
+    --z-header: 20;
+    --z-fab: 30;
+    --z-skip: 50;
+    --z-loader: 100;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --fast: .2s;
+    --slow: .8s;
+    --header-h: 4.5rem;
+    --container-max: 78rem;
+    /* includes the side padding */
+}

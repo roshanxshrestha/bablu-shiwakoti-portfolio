@@ -1,0 +1,246 @@
+.container {
+    width: 100%;
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 2rem);
+}
+
+.section {
+    padding-block: var(--space-section);
+}
+
+.section--surface {
+    background: var(--surface);
+}
+
+/* Grids use minmax(0, 1fr) so a wide child can never stretch its column past the viewport. */
+.split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+}
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-header);
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+}
+
+.site-header__bar {
+    height: var(--header-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    font: 700 1.5rem var(--font-display);
+    text-decoration: none;
+}
+
+.site-nav {
+    position: fixed;
+    inset: var(--header-h) 0 auto;
+    display: grid;
+    padding: var(--space-2) 1.25rem var(--space-4);
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity var(--fast), visibility var(--fast);
+}
+
+.site-nav.is-open {
+    visibility: visible;
+    opacity: 1;
+}
+
+.site-nav a {
+    padding: .75rem 0;
+    text-decoration: none;
+    font-weight: 500;
+    border-bottom: 2px solid transparent;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="true"] {
+    border-bottom-color: var(--crimson);
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+    padding-top: var(--space-5);
+    padding-bottom: var(--space-5);
+}
+
+.hero__copy {
+    align-self: center;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-4);
+}
+
+/* Stats: full-bleed charcoal band between hero and About */
+.stats-band {
+    background: var(--stats-bg);
+    color: #fff;
+    padding-block: var(--space-4);
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3) 0;
+    align-items: start;
+}
+
+.stats div {
+    display: flex;
+    flex-direction: column;
+    gap: .375rem;
+    padding-right: var(--space-2);
+}
+
+.stats div:nth-child(even) {
+    padding-left: var(--space-2);
+    border-left: 1px solid var(--stats-rule);
+}
+
+.stats dd {
+    order: -1;
+}
+
+/* value first, label underneath, items top-aligned */
+
+.programs {
+    display: grid;
+    gap: var(--space-2);
+    margin-top: var(--space-4);
+}
+
+.program {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+    padding: var(--space-3);
+    align-items: start;
+}
+
+.media-grid {
+    display: grid;
+    gap: var(--space-3);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+}
+
+/* Containment: grid and flex children may shrink and never exceed their container. */
+.hero>*,
+.split>*,
+.stats>*,
+.program>*,
+.programs>*,
+.credentials>*,
+.media-grid>*,
+.actions>*,
+.site-header__bar>*,
+.dojang>*,
+.form>*,
+.site-footer .container>* {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.dojang {
+    overflow-wrap: anywhere;
+}
+
+/* About: photo and copy share one balanced row; copy comes first in the source so it leads on mobile */
+.about {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+}
+
+.about>* {
+    min-width: 0;
+    max-width: 100%;
+}
+
+@media (min-width: 48rem) {
+    .about {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    }
+
+    .portrait--about {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .about__copy {
+        grid-column: 2;
+        grid-row: 1;
+    }
+}
+
+.site-footer {
+    border-top: 1px solid var(--line);
+    padding-block: var(--space-4) 6rem;
+}
+
+.site-footer .container {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+}
+
+/* Hero buttons stack full width on small phones */
+@media (max-width: 29.99rem) {
+    .actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+@media (min-width: 50rem) {
+    .site-nav {
+        position: static;
+        display: flex;
+        gap: var(--space-4);
+        padding: 0;
+        border: 0;
+        visibility: visible;
+        opacity: 1;
+    }
+
+    .split {
+        grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+        justify-content: space-between;
+    }
+
+    .hero {
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+        gap: var(--space-5);
+    }
+
+    .stats {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .stats div:nth-child(n+2) {
+        padding-left: var(--space-3);
+        border-left: 1px solid var(--stats-rule);
+    }
+
+    .program {
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1.3fr) auto;
+    }
+}

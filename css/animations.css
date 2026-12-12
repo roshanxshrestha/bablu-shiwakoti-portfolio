@@ -1,0 +1,78 @@
+@keyframes belt-reveal {
+    from {
+        clip-path: inset(0 100% 0 0);
+    }
+
+    to {
+        clip-path: inset(0);
+    }
+}
+
+@keyframes loader-out {
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+@keyframes pulse {
+    50% {
+        opacity: .5;
+    }
+}
+
+.loader__belt span {
+    animation: belt-reveal .7s var(--ease) both;
+}
+
+/* Failsafe: the loader clears itself even if JavaScript never runs. */
+#page-loader {
+    animation: loader-out .4s 3s forwards;
+    transition: opacity .4s var(--ease), visibility .4s;
+}
+
+#page-loader.is-loaded {
+    opacity: 0;
+    visibility: hidden;
+    animation: none;
+}
+
+/* JS adds .reveal-ready to <html>, then .is-visible per element, so content never stays hidden without JS. */
+.reveal-ready [data-reveal] {
+    opacity: 0;
+    transform: translateY(1.25rem);
+    transition: opacity var(--slow) var(--ease) var(--delay, 0ms), transform var(--slow) var(--ease) var(--delay, 0ms);
+}
+
+.reveal-ready [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+.skeleton {
+    animation: pulse 1.6s ease-in-out infinite;
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        transition-delay: 0s !important;
+    }
+
+    .reveal-ready [data-reveal] {
+        opacity: 1;
+        transform: none;
+    }
+}
