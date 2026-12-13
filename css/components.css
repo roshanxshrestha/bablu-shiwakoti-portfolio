@@ -47,12 +47,13 @@ h2 {
     max-width: 34rem;
     margin-top: var(--space-3);
     color: var(--slate);
-    font-size: var(--text-lg);
+    font-size: var(--text-lead);
+    line-height: var(--leading-body);
 }
 
 .hero__headline {
     margin-top: var(--space-3);
-    font: 600 var(--text-h3)/1.15 var(--font-display);
+    font: 700 var(--text-subtitle)/1.2 var(--font-display);
 }
 
 /* Buttons and pills */
@@ -240,6 +241,18 @@ h2 {
 
 .leadership p {
     margin-top: var(--space-2);
+    font-size: var(--text-detail);
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--color-detail);
+}
+
+.leadership p strong {
+    display: inline-block;
+    margin-bottom: .125rem;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--ink);
 }
 
 .subhead {
@@ -312,7 +325,7 @@ h2 {
 
 .meta {
     margin-top: .25rem;
-    color: var(--slate);
+    color: var(--color-detail);
     font-size: .8125rem;
     letter-spacing: .02em;
 }
@@ -320,6 +333,7 @@ h2 {
 .empty {
     padding-block: var(--space-3);
     color: var(--slate);
+    font-size: .9375rem;
 }
 
 /* Cards: credentials, programs, media */
@@ -442,12 +456,14 @@ h2 {
 
 .program dd {
     margin-bottom: var(--space-1);
+    font-size: .9375rem;
     font-weight: 500;
 }
 
 .program li {
     border-bottom: 1px solid var(--border-soft);
     padding-block: .25rem;
+    font-size: .9375rem;
 }
 
 /* Media */
@@ -551,6 +567,17 @@ h2 {
     align-content: start;
     border-top: 2px solid var(--ink);
     padding-top: var(--space-3);
+}
+
+.dojang>p {
+    font-size: var(--text-detail);
+    line-height: 1.5;
+    color: var(--color-detail);
+}
+
+.dojang>p a {
+    color: var(--ink);
+    font-weight: 500;
 }
 
 .social {

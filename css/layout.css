@@ -1,3 +1,13 @@
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+/* stop iOS Safari inflating paragraph text */
+body {
+    line-height: var(--leading-body);
+}
+
 .container {
     width: 100%;
     max-width: var(--container-max);
@@ -202,6 +212,8 @@ main[id] {
 }
 
 .site-footer {
+    font-size: var(--text-sm);
+    color: var(--slate);
     border-top: 1px solid var(--line);
     padding-block: var(--space-4) 6rem;
 }

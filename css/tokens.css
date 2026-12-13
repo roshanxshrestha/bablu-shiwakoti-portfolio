@@ -17,15 +17,20 @@
 
     --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
     --font-body: "Inter", system-ui, sans-serif;
+    /* Type scale: mobile first, enlarged from 768px (see the media query at the end) */
     --text-sm: .875rem;
     --text-md: 1rem;
-    --text-lg: 1.1875rem;
-    --text-h3: 1.625rem;
-    --text-h2: clamp(2.25rem, 5vw, 3.5rem);
-    --text-h1: clamp(3rem, 11vw, 8.5rem);
+    --text-lead: 1rem;
+    --text-detail: .9rem;
+    --text-h1: clamp(2.25rem, 8vw, 3.75rem);
+    --text-h2: clamp(1.75rem, 6vw, 2.75rem);
+    --text-h3: clamp(1.25rem, 4.5vw, 1.5rem);
+    --text-subtitle: clamp(1.15rem, 4.2vw, 1.5rem);
+    --color-detail: #4B5563;
+    /* supporting lines under a title */
+    --leading-body: 1.6;
     --tracking-display: -0.02em;
     --tracking-kicker: .14em;
-    --leading-body: 1.65;
 
     --space-1: .5rem;
     --space-2: 1rem;
@@ -46,4 +51,13 @@
     --header-h: 4.5rem;
     --container-max: 78rem;
     /* includes the side padding */
+}
+
+@media (min-width: 48rem) {
+    :root {
+        --text-lead: 1.125rem;
+        --text-h1: clamp(3.75rem, 11vw, 8.5rem);
+        --text-h2: clamp(2.75rem, 5vw, 3.5rem);
+        --leading-body: 1.65;
+    }
 }
