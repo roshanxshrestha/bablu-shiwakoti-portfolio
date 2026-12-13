@@ -8,7 +8,6 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: var(--header-h);
     -webkit-text-size-adjust: 100%;
 }
 
@@ -87,6 +86,11 @@ h4 {
     outline-offset: 3px;
 }
 
+[tabindex="-1"]:focus-visible {
+    outline: none;
+}
+
+/* sections focused after an in-page jump */
 [hidden] {
     display: none !important;
 }

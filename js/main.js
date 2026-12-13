@@ -7,7 +7,10 @@ import { renderCoaching } from "./renderers/coachingRenderer.js";
 import { renderMedia } from "./renderers/mediaRenderer.js";
 import { hidePageLoader } from "./components/loader.js";
 import { initScrollAnimations } from "./components/animations.js";
-import { initNavigation } from "./components/navigation.js";
+import {
+  initNavigation,
+  scrollToInitialHash,
+} from "./components/navigation.js";
 import { initLightbox } from "./components/lightbox.js";
 import { initContactForm } from "./components/contactForm.js";
 
@@ -44,6 +47,7 @@ async function bootstrap() {
     // Reveal only after rendering, so nothing can stay hidden.
     safe("animations", initScrollAnimations);
     hidePageLoader();
+    safe("initial hash", scrollToInitialHash);
     logger.info(`Ready in ${(performance.now() - start).toFixed(0)} ms`);
   }
 }

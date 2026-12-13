@@ -9,6 +9,17 @@
     padding-block: var(--space-section);
 }
 
+/* Anchor targets clear the sticky header (replaces the old html scroll-padding) */
+section[id],
+main[id] {
+    scroll-margin-top: var(--header-h);
+}
+
+.subhead,
+#media-title {
+    scroll-margin-top: calc(var(--header-h) + var(--space-2));
+}
+
 .section--surface {
     background: var(--surface);
 }
