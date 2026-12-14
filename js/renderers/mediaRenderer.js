@@ -265,8 +265,9 @@ function initSlider(root) {
 
 /**
  * @param {Array<Record<string,string>>} [rows]
- * @param {(item: Record<string,string> & {images: string[]}) => void} [onOpenLightbox] receives the row
- *   with image_url set to the photo currently shown (sized for full screen) and images listing all of them
+ * @param {(item: Record<string,string> & {images: string[], index: number}) => void} [onOpenLightbox] receives the row
+ *   with images (all parsed photos, sized for full screen), index (the photo showing on the card) and
+ *   image_url (that same photo)
  */
 export function renderMedia(rows = [], onOpenLightbox = () => {}) {
   const list = qs('[data-list="media"]');
@@ -305,6 +306,7 @@ export function renderMedia(rows = [], onOpenLightbox = () => {}) {
       ...item,
       image_url: full[current] ?? full[0],
       images: full,
+      index: full[current] ? current : 0,
     });
   };
   wireFilters("media", {
