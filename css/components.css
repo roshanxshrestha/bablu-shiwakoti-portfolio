@@ -505,6 +505,145 @@ h2 {
 }
 
 /* Show More / Show Less footer */
+/* Expandable media search: a 40px icon button that opens into an inline field */
+.media-search {
+    display: flex;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    margin-left: auto;
+    overflow: hidden;
+    border: 1px solid var(--border-firm);
+    border-radius: var(--radius);
+    background: var(--elevated);
+    transition: width .35s var(--ease), border-color var(--fast);
+}
+
+.media-search:hover,
+.media-search:focus-within {
+    border-color: var(--ink);
+}
+
+.media-search:has(:focus-visible) {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+}
+
+.media-search.is-open {
+    width: min(22rem, 100%);
+}
+
+.media-search__toggle {
+    flex: 0 0 38px;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    cursor: pointer;
+}
+
+.media-search__toggle:focus-visible,
+.media-search__input:focus-visible,
+.media-search__clear:focus-visible {
+    outline: none;
+}
+
+.media-search__toggle svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.media-search__field {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    min-width: 0;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity .2s ease, visibility 0s linear .35s;
+}
+
+.media-search.is-open .media-search__field {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity .25s ease .1s, visibility 0s;
+}
+
+.media-search__input {
+    flex: 1;
+    min-width: 0;
+    height: 38px;
+    padding: 0 .25rem;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font-size: 1rem;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.media-search__input::placeholder {
+    color: var(--color-detail);
+    text-overflow: ellipsis;
+}
+
+.media-search__input::-webkit-search-cancel-button,
+.media-search__input::-webkit-search-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.media-search__clear {
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+    margin-right: 3px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--color-detail);
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background var(--fast), color var(--fast);
+}
+
+.media-search__clear:hover {
+    background: var(--well);
+    color: var(--ink);
+}
+
+@media (max-width: 47.99rem) {
+    .media-search.is-open {
+        width: 100%;
+        margin-left: 0;
+    }
+}
+
+/* opens onto its own full-width row */
+.empty__clear {
+    margin-left: .25rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: .25em;
+    cursor: pointer;
+}
+
 .list-more {
     display: flex;
     flex-direction: column;

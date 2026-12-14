@@ -518,6 +518,40 @@
             >
               Appreciation
             </button>
+            <div class="media-search" data-media-search>
+              <button
+                class="media-search__toggle"
+                type="button"
+                aria-label="Search news and media"
+                aria-expanded="false"
+                aria-controls="media-search-field"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <circle cx="11" cy="11" r="6.5" />
+                  <path d="m16 16 4.500 4.500" />
+                </svg>
+              </button>
+              <div class="media-search__field" id="media-search-field">
+                <input
+                  class="media-search__input"
+                  id="media-search-input"
+                  type="search"
+                  placeholder="Search events, organizations, or year..."
+                  aria-label="Search news and media"
+                  autocomplete="off"
+                  spellcheck="false"
+                  enterkeyhint="search"
+                />
+                <button
+                  class="media-search__clear"
+                  type="button"
+                  aria-label="Clear search"
+                  hidden
+                >
+                  &times;
+                </button>
+              </div>
+            </div>
           </div>
           <div class="media-grid" data-list="media" aria-live="polite">
             <article class="media" data-category="news" aria-hidden="true">

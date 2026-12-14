@@ -131,3 +131,42 @@ html.theme-switching *::after {
         transition: none !important;
     }
 }
+
+/* Circular theme reveal (View Transitions API). The wipe itself is animated in js/theme.js. */
+html.is-theme-transitioning *,
+html.is-theme-transitioning *::before,
+html.is-theme-transitioning *::after {
+    transition: none !important;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+/* Light -> dark: the new (dark) layer grows on top. Dark -> light: the old (dark) layer stays on top and shrinks away. */
+[data-theme="light"]::view-transition-old(root) {
+    z-index: 2;
+}
+
+[data-theme="light"]::view-transition-new(root) {
+    z-index: 1;
+}
+
+[data-theme="dark"]::view-transition-old(root) {
+    z-index: 1;
+}
+
+[data-theme="dark"]::view-transition-new(root) {
+    z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        animation: none !important;
+    }
+}

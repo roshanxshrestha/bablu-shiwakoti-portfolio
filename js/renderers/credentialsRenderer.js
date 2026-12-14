@@ -16,11 +16,12 @@ const controllers = new Map(); // per list: removes listeners from a previous re
  * Connects a pill group to the items in a list, with optional progressive disclosure.
  * Safe to call again after re-rendering.
  * @param {string} name matches data-filter-group and data-list
- * @param {{pageSize?: {desktop: number, mobile: number}, anchor?: string}} [options]
+ * @param {{pageSize?: {desktop: number, mobile: number}, anchor?: string, search?: {input: HTMLInputElement}}} [options]
  *   pageSize is both the initial count and the "+N" step; anchor is a selector scrolled
- *   into view after "Show Less" when it has left the screen.
+ *   into view after "Show Less" when it has left the screen; search is an input whose words must
+ *   all appear in a card's data-search text. While it has text every match is shown and Show More is hidden.
  */
-export function wireFilters(name, { pageSize, anchor } = {}) {
+export function wireFilters(name, { pageSize, anchor, search } = {}) {
   const group = qs(`[data-filter-group="${name}"]`);
   const list = qs(`[data-list="${name}"]`);
   if (!group || !list) return;
@@ -53,16 +54,38 @@ export function wireFilters(name, { pageSize, anchor } = {}) {
   const size = () =>
     pageSize ? (mq.matches ? pageSize.desktop : pageSize.mobile) : Infinity;
   const cards = () => qsa("[data-category]", list);
+  const input = search?.input ?? null;
+  const readTerms = () =>
+    String(input?.value ?? "")
+      .trim()
+      .toLowerCase()
+      .split(/\s+/)
+      .filter(Boolean);
+  let terms = readTerms();
   let filter = qs('[aria-pressed="true"]', group)?.dataset.filter ?? "all";
   let visible = size();
   let total = 0;
 
+  const clearSearch = Object.assign(document.createElement("button"), {
+    type: "button",
+    className: "empty__clear",
+    textContent: "Clear search",
+  });
+  clearSearch.onclick = () => {
+    input.value = "";
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    input.focus();
+  };
+
   function render(animateAll) {
     const before = new Set(animateAll ? [] : cards().filter((c) => !c.hidden));
     const matching = cards().filter(
-      (c) => filter === "all" || c.dataset.category === filter,
+      (c) =>
+        (filter === "all" || c.dataset.category === filter) &&
+        terms.every((term) => (c.dataset.search ?? "").includes(term)),
     );
-    const show = new Set(matching.slice(0, visible));
+    const searching = terms.length > 0;
+    const show = new Set(searching ? matching : matching.slice(0, visible)); // searching bypasses the page limit
     total = matching.length;
     cards().forEach((c) => {
       c.hidden = !show.has(c);
@@ -75,11 +98,17 @@ export function wireFilters(name, { pageSize, anchor } = {}) {
     qsa("[data-filter]", group).forEach((b) =>
       b.setAttribute("aria-pressed", String(b.dataset.filter === filter)),
     );
-    empty.textContent = total ? "" : "Nothing listed in this category yet.";
+    if (total) empty.textContent = "";
+    else if (searching)
+      empty.replaceChildren(
+        `No matching records found for "${input.value.trim()}". `,
+        clearSearch,
+      );
+    else empty.textContent = "Nothing listed in this category yet.";
     empty.hidden = total > 0;
 
     const step = size();
-    more.hidden = total <= step;
+    more.hidden = searching || total <= step;
     if (more.hidden) return;
     const expanded = show.size >= total;
     count.textContent = `Showing ${show.size} of ${total}`;
@@ -121,6 +150,14 @@ export function wireFilters(name, { pageSize, anchor } = {}) {
       render(false);
     }
   };
+
+  if (input) {
+    input.oninput = () => {
+      terms = readTerms();
+      visible = size(); // clearing the search returns to the first page
+      render(false);
+    };
+  }
 
   // Crossing the breakpoint switches between desktop and mobile page sizes.
   const onChange = () => {

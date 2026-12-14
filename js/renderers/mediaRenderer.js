@@ -88,6 +88,24 @@ function slider(photos, title, label) {
   </div>`;
 }
 
+/** Lower-cased text a visitor can search: title, organization, date or year, category and summary. */
+function searchText(item) {
+  return [
+    item.title,
+    item.source_or_issuer,
+    item.organization,
+    item.date,
+    item.year,
+    item.type,
+    toCategory(item.type),
+    item.summary,
+    item.description,
+  ]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
+}
+
 function card(item, index) {
   const { photos } = item;
   const link = safeUrl(item.link_url);
@@ -105,7 +123,7 @@ function card(item, index) {
     .filter(Boolean)
     .map(escapeHTML)
     .join(", ");
-  return `<article class="media" data-category="${escapeHTML(toCategory(item.type))}"${photos.length ? ` data-index="${index}"` : ""}>
+  return `<article class="media" data-category="${escapeHTML(toCategory(item.type))}" data-search="${escapeHTML(searchText(item))}"${photos.length ? ` data-index="${index}"` : ""}>
     ${thumb}
     <h3>${photos.length ? `<button type="button" aria-haspopup="dialog">${title}</button>` : title}</h3>
     ${meta ? `<p class="meta">${meta}</p>` : ""}
@@ -264,6 +282,54 @@ function initSlider(root) {
 }
 
 /**
+ * The expandable search control in the media toolbar: icon button that opens an inline field.
+ * Escape clears the text first, then collapses. Returns the input so the filters can use it.
+ * @returns {{input: HTMLInputElement}|null}
+ */
+function initMediaSearch() {
+  const root = qs("[data-media-search]");
+  if (!root) return null;
+  const toggle = qs(".media-search__toggle", root);
+  const input = qs(".media-search__input", root);
+  const clear = qs(".media-search__clear", root);
+  if (root.dataset.wired) return { input }; // render can run again; wire the control only once
+  root.dataset.wired = "true";
+
+  const setOpen = (open) => {
+    root.classList.toggle("is-open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    if (open) input.focus();
+  };
+  const reset = () => {
+    input.value = "";
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+  };
+  toggle.addEventListener("click", () => {
+    if (!root.classList.contains("is-open")) setOpen(true);
+    else if (input.value) input.focus();
+    else setOpen(false);
+  });
+  input.addEventListener("input", () => {
+    clear.hidden = !input.value;
+  });
+  clear.addEventListener("click", () => {
+    reset();
+    input.focus();
+  });
+  input.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    event.preventDefault();
+    if (input.value) {
+      reset();
+      return;
+    }
+    setOpen(false);
+    toggle.focus();
+  });
+  return { input };
+}
+
+/**
  * @param {Array<Record<string,string>>} [rows]
  * @param {(item: Record<string,string> & {images: string[], index: number}) => void} [onOpenLightbox] receives the row
  *   with images (all parsed photos, sized for full screen), index (the photo showing on the card) and
@@ -312,5 +378,6 @@ export function renderMedia(rows = [], onOpenLightbox = () => {}) {
   wireFilters("media", {
     pageSize: { desktop: 6, mobile: 3 },
     anchor: "#media-title",
+    search: initMediaSearch() ?? undefined,
   });
 }
