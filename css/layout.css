@@ -31,7 +31,7 @@ main[id] {
 }
 
 .section--surface {
-    background: var(--surface);
+    background: var(--section-alt);
 }
 
 /* Grids use minmax(0, 1fr) so a wide child can never stretch its column past the viewport. */
@@ -45,7 +45,7 @@ main[id] {
     position: sticky;
     top: 0;
     z-index: var(--z-header);
-    background: var(--paper);
+    background: var(--header-bg);
     border-bottom: 1px solid var(--line);
 }
 
@@ -238,6 +238,7 @@ main[id] {
         position: static;
         display: flex;
         gap: var(--space-4);
+        margin-left: auto;
         padding: 0;
         border: 0;
         visibility: visible;

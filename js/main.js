@@ -1,7 +1,11 @@
 /** @file Bootstrap: fetch sheets, render, then reveal. */
 import { logger } from "./utils/logger.js";
 import { fetchAllSheetData } from "./services/sheetsService.js";
-import { renderProfile, whatsappNumber } from "./renderers/profileRenderer.js";
+import {
+  renderProfile,
+  renderAffiliations,
+  whatsappNumber,
+} from "./renderers/profileRenderer.js";
 import { renderCredentials } from "./renderers/credentialsRenderer.js";
 import { renderCoaching } from "./renderers/coachingRenderer.js";
 import { renderMedia } from "./renderers/mediaRenderer.js";
@@ -11,6 +15,7 @@ import {
   initNavigation,
   scrollToInitialHash,
 } from "./components/navigation.js";
+import { initTheme } from "./theme.js";
 import { initLightbox } from "./components/lightbox.js";
 import { initContactForm } from "./components/contactForm.js";
 
@@ -28,6 +33,7 @@ async function bootstrap() {
   const start = performance.now();
   logger.info("Starting up");
   try {
+    safe("theme", initTheme);
     safe("navigation", initNavigation);
     const lightbox = safe("lightbox", initLightbox);
     safe("contact form", initContactForm);
@@ -35,6 +41,7 @@ async function bootstrap() {
     const data = await fetchAllSheetData();
     const whatsapp = whatsappNumber(data.profile);
     safe("profile", () => renderProfile(data.profile, data.stats));
+    safe("affiliations", () => renderAffiliations(data.affiliations));
     safe("credentials", () => renderCredentials(data.credentials));
     safe("coaching", () => renderCoaching(data.coaching, whatsapp));
     safe("media", () =>

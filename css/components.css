@@ -23,7 +23,7 @@ h2 {
     font: 600 .75rem/1.2 var(--font-body);
     text-transform: uppercase;
     letter-spacing: var(--tracking-kicker);
-    color: var(--crimson);
+    color: var(--accent-text);
 }
 
 .eyebrow {
@@ -40,7 +40,8 @@ h2 {
     width: 9rem;
     height: .75rem;
     margin-top: var(--space-1);
-    background: repeating-linear-gradient(90deg, var(--gold) 0 4px, var(--ink) 4px 10px) right .75rem top / 3rem 100% no-repeat, var(--ink);
+    background: repeating-linear-gradient(90deg, var(--gold) 0 4px, var(--belt-black) 4px 10px) right .75rem top / 3rem 100% no-repeat, var(--belt-black);
+    box-shadow: 0 0 0 1px var(--belt-outline);
 }
 
 .lead {
@@ -50,6 +51,103 @@ h2 {
     font-size: var(--text-lead);
     line-height: var(--leading-body);
 }
+
+/* Hero affiliations: compact logo + name pills */
+.hero-affiliations {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    margin: 1.25rem 0 1.5rem;
+}
+
+.hero-affiliations+.actions {
+    margin-top: 0;
+}
+
+.affiliation-pill {
+    display: flex;
+    align-items: center;
+    gap: .625rem;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 3rem;
+    padding: 8px 12px;
+    border: 1px solid var(--border-soft);
+    border-radius: 8px;
+    background: var(--surface);
+    color: inherit;
+    text-decoration: none;
+    transition: border-color var(--fast), transform .25s var(--ease);
+}
+
+/* Linked pills look identical at rest; only they respond to hover and focus */
+.affiliation-pill.is-link {
+    cursor: pointer;
+}
+
+.affiliation-pill.is-link:focus-visible {
+    border-color: var(--border-firm);
+}
+
+@media (hover: hover) {
+    .affiliation-pill.is-link:hover {
+        border-color: var(--border-firm);
+    }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .affiliation-pill.is-link:hover {
+        transform: translateY(-1px);
+    }
+}
+
+.affiliation__arrow {
+    align-self: flex-start;
+    margin-left: .125rem;
+    color: var(--color-detail);
+    font-size: .75rem;
+    line-height: 1.3;
+    transition: color var(--fast);
+}
+
+.affiliation-pill.is-link:hover .affiliation__arrow,
+.affiliation-pill.is-link:focus-visible .affiliation__arrow {
+    color: var(--accent-text);
+}
+
+.affiliation__logo {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+.affiliation__text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.3;
+}
+
+.affiliation__name {
+    color: var(--ink);
+    font-size: .875rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.affiliation__role {
+    color: var(--color-detail);
+    font-size: .78rem;
+}
+
+@media (max-width: 29.99rem) {
+    .affiliation-pill {
+        flex: 1 1 100%;
+    }
+}
+
+/* full-width rows on small phones */
 
 .hero__headline {
     margin-top: var(--space-3);
@@ -85,7 +183,7 @@ h2 {
 .btn--primary {
     background: var(--crimson);
     border-color: var(--crimson);
-    color: var(--paper);
+    color: var(--on-accent);
     box-shadow: 0 8px 16px -10px rgba(200, 16, 46, .7);
 }
 
@@ -101,7 +199,7 @@ h2 {
 
 .pill {
     border-color: var(--border-firm);
-    background: var(--paper);
+    background: var(--elevated);
 }
 
 .pill:hover {
@@ -143,7 +241,7 @@ h2 {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     aspect-ratio: 4 / 5;
-    background: var(--paper);
+    background: var(--card);
     border: 1px solid var(--border-firm);
     box-shadow: var(--shadow-frame);
     padding: var(--space-1);
@@ -181,7 +279,7 @@ h2 {
     overflow: hidden;
     padding: 1.5rem;
     text-align: center;
-    background: var(--surface);
+    background: var(--well);
     border-bottom: 2px solid var(--ink);
     color: var(--slate);
     font-family: var(--font-display);
@@ -347,7 +445,7 @@ h2 {
 
 .credentials li {
     padding: var(--space-3);
-    background: var(--paper);
+    background: var(--card);
 }
 
 .program {
@@ -359,7 +457,7 @@ h2 {
     flex-direction: column;
     overflow: hidden;
     padding-bottom: var(--space-3);
-    background: var(--paper);
+    background: var(--card);
 }
 
 .credentials h4,
@@ -423,7 +521,7 @@ h2 {
 
 .list-more__btn {
     min-height: 44px;
-    background: var(--paper);
+    background: var(--elevated);
 }
 
 .list-more__btn:hover {
@@ -509,7 +607,7 @@ h2 {
 .slider {
     position: relative;
     overflow: hidden;
-    background: var(--surface);
+    background: var(--well);
     touch-action: pan-y;
 }
 
@@ -680,7 +778,7 @@ h2 {
 /* the field sits on its own line under the label text and asterisk */
 .required-mark {
     margin-left: 2px;
-    color: var(--crimson);
+    color: var(--accent-text);
     font-weight: 600;
 }
 
@@ -693,9 +791,9 @@ h2 {
 .form textarea {
     width: 100%;
     padding: .75rem;
-    border: 1px solid #8A8A8A;
+    border: 1px solid var(--field-border);
     border-radius: var(--radius);
-    background: var(--paper);
+    background: var(--elevated);
     font-size: var(--text-md);
 }
 
@@ -713,7 +811,7 @@ h2 {
 
 .field-error {
     flex: 0 0 100%;
-    color: var(--crimson);
+    color: var(--accent-text);
     font-weight: 500;
 }
 
@@ -728,7 +826,7 @@ h2 {
 }
 
 .form__status.is-error {
-    color: var(--crimson);
+    color: var(--accent-text);
     font-weight: 600;
 }
 
@@ -736,7 +834,7 @@ h2 {
     display: grid;
     gap: var(--space-3);
     align-content: start;
-    border-top: 2px solid var(--ink);
+    border-top: 2px solid var(--rule-strong);
     padding-top: var(--space-3);
 }
 
@@ -820,7 +918,7 @@ h2 {
 
 /* Header state */
 .site-header.is-scrolled {
-    border-bottom-color: var(--ink);
+    border-bottom-color: var(--rule-strong);
 }
 
 /* Lightbox */
@@ -830,7 +928,7 @@ h2 {
     max-height: 90vh;
     border: 0;
     padding: var(--space-3);
-    background: var(--paper);
+    background: var(--card);
     color: var(--ink);
 }
 
@@ -875,7 +973,7 @@ h2 {
     border: 0;
     border-radius: 10px;
     overflow: hidden;
-    background: var(--surface);
+    background: var(--well);
     opacity: .72;
     cursor: pointer;
     transition: flex-grow .45s cubic-bezier(0.25, 1, 0.5, 1), opacity .3s ease;
@@ -974,5 +1072,127 @@ h2 {
 .loader__belt span {
     display: block;
     height: 100%;
-    background: repeating-linear-gradient(90deg, var(--gold) 0 4px, var(--ink) 4px 10px) right .75rem top / 3rem 100% no-repeat, var(--ink);
+    background: repeating-linear-gradient(90deg, var(--gold) 0 4px, var(--belt-black) 4px 10px) right .75rem top / 3rem 100% no-repeat, var(--belt-black);
+    box-shadow: 0 0 0 1px var(--belt-outline);
 }
+
+/* Theme toggle: beside the Menu button on mobile, after the nav links on desktop */
+.theme-toggle {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-left: auto;
+    padding: 0;
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    transition: background var(--fast), color var(--fast), border-color var(--fast);
+}
+
+.theme-toggle:hover {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+}
+
+.theme-toggle svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.theme-toggle__sun {
+    display: none;
+}
+
+@media (max-width: 49.99rem) {
+    .theme-toggle {
+        display: none;
+    }
+}
+
+/* on small screens the toggle lives in the menu drawer */
+@media (min-width: 50rem) {
+    .theme-toggle {
+        margin-left: var(--space-3);
+    }
+}
+
+/* Theme toggle row at the bottom of the mobile drawer */
+.mobile-theme-toggle {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    width: 100%;
+    margin-top: var(--space-1);
+    padding: .75rem 0;
+    border: 0;
+    border-top: 1px solid var(--line);
+    background: none;
+    color: inherit;
+    font: 500 var(--text-md) var(--font-body);
+    text-align: left;
+    cursor: pointer;
+}
+
+.mobile-theme-toggle svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.mobile-theme-toggle__sun {
+    display: none;
+}
+
+@media (min-width: 50rem) {
+    .mobile-theme-toggle {
+        display: none;
+    }
+}
+
+/* Dark theme polish (colors come from the tokens; these are the few structural differences) */
+[data-theme="dark"] .theme-toggle__sun,
+[data-theme="dark"] .mobile-theme-toggle__sun {
+    display: block;
+}
+
+[data-theme="dark"] .theme-toggle__moon,
+[data-theme="dark"] .mobile-theme-toggle__moon {
+    display: none;
+}
+
+[data-theme="dark"] .site-header {
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+}
+
+[data-theme="dark"] .section--surface,
+[data-theme="dark"] .stats-band {
+    border-block: 1px solid var(--border-soft);
+}
+
+[data-theme="dark"] .affiliation-pill {
+    background: var(--elevated);
+}
+
+[data-theme="dark"] .affiliation-pill img {
+    padding: 4px;
+    border-radius: 6px;
+    background: #F8FAFC;
+}
+
+/* keeps dark-text logos legible */

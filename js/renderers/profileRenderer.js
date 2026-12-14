@@ -167,7 +167,6 @@ function renderHero(p, name) {
   setText(".hero .eyebrow", p.rank);
   setText("#hero-title", p.full_name);
   setText(".brand", p.full_name);
-  setText(".hero .lead", p.bio_short);
   if (p.headline) {
     let el = qs(".hero__headline");
     if (!el) {
@@ -207,11 +206,12 @@ function renderStats(stats) {
 function renderAbout(p, name) {
   const column = qs("#about .about__bio");
   if (!column) return;
-  if (p.bio_full) {
+  const bio = pick(p, "bio_full", "bio"); // the About text; the hero no longer shows a bio
+  if (bio) {
     qsa(".lead", column).forEach((el) => el.remove());
     column.insertAdjacentHTML(
       "beforeend",
-      p.bio_full
+      bio
         .split(/\n+/)
         .filter(Boolean)
         .map((text) => `<p class="lead">${escapeHTML(text)}</p>`)
@@ -290,4 +290,95 @@ export function renderProfile(profile = {}, stats = []) {
   renderContact(profile);
   renderSocial(profile);
   setText(".site-footer p", `© ${new Date().getFullYear()} ${name}`);
+}
+
+/** Case-insensitive column lookup, so "Name", "name " and "NAME" all work. */
+const column = (row, key) =>
+  String(
+    Object.entries(row).find(([k]) => k.trim().toLowerCase() === key)?.[1] ??
+      "",
+  ).trim();
+
+/** A real http(s) logo URL, or '' for blanks and placeholders such as "(ImageKit URL)". */
+function logoUrl(value) {
+  const url = String(value ?? "").trim();
+  if (!/^https?:\/\//i.test(url) || !safeUrl(url)) return "";
+  return /(placeholder|paste|example\.|your[\s_-]?(logo|url|link))/i.test(url)
+    ? ""
+    : url;
+}
+
+/**
+ * An organization website: trimmed, blanks and placeholders ignored, "www.nta.org.np" gets https://.
+ * Other protocols (javascript:, mailto:) and anything that is not a real domain are rejected.
+ */
+function websiteUrl(value) {
+  let url = String(value ?? "").trim();
+  if (
+    !url ||
+    url.startsWith("(") ||
+    /(placeholder|paste|example\.|your[\s_-]?(site|website|url|link)|todo|tbd)/i.test(
+      url,
+    )
+  )
+    return "";
+  if (!/^https?:\/\//i.test(url)) {
+    if (/^[a-z][a-z0-9+.-]*:(?!\d)/i.test(url)) return ""; // some other protocol
+    if (!/^(www\.)?[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}([/?#].*)?$/i.test(url))
+      return "";
+    url = `https://${url}`;
+  }
+  try {
+    return new URL(url).hostname.includes(".") ? url : "";
+  } catch {
+    return "";
+  }
+}
+
+/**
+ * Rows from the Affiliations tab (name, role, logo_url, optional website_url): rows without a real name are dropped,
+ * and a placeholder logo becomes '' so the organization still shows without a logo.
+ * @param {Array<Record<string,string>>} [rows]
+ * @returns {Array<{name:string, role:string, logo:string, url:string}>}
+ */
+export function parseAffiliations(rows = []) {
+  return rows
+    .map((row) => ({
+      name: column(row, "name"),
+      role: column(row, "role"),
+      logo: logoUrl(column(row, "logo_url")),
+      url: websiteUrl(column(row, "website_url")),
+    }))
+    .filter((a) => a.name && !a.name.startsWith("("));
+}
+
+/**
+ * Replaces the static affiliation pills in the hero with the sheet's rows.
+ * With no valid rows (sheet empty or failed) the static fallback stays.
+ */
+export function renderAffiliations(rows = []) {
+  const box = qs("#hero-affiliations");
+  const items = parseAffiliations(rows);
+  if (!box || !items.length) return;
+  box.innerHTML = items
+    .map((a) => {
+      // Small logos: resize through ImageKit, except SVGs, which are already light.
+      const src =
+        a.logo && !/\.svg(\?|$)/i.test(a.logo)
+          ? optimizeImageUrl(a.logo, 96)
+          : a.logo;
+      const inner = `${src ? `<img class="affiliation__logo" src="${escapeHTML(src)}" alt="${escapeHTML(a.name)} logo" width="32" height="32" loading="eager" decoding="async">` : ""}
+      <span class="affiliation__text"><span class="affiliation__name">${escapeHTML(a.name)}</span>${a.role ? `<span class="affiliation__role">${escapeHTML(a.role)}</span>` : ""}</span>`;
+      // With a website the pill is a link with a small arrow; without one it is a plain, static pill.
+      return a.url
+        ? `<a class="affiliation-pill is-link" href="${escapeHTML(a.url)}" target="_blank" rel="noopener noreferrer" aria-label="Visit ${escapeHTML(a.name)} website">${inner}<span class="affiliation__arrow" aria-hidden="true">↗</span></a>`
+        : `<div class="affiliation-pill">${inner}</div>`;
+    })
+    .join("");
+  // A logo that fails to load is removed; the name and role stay.
+  qsa(".affiliation__logo", box).forEach((img) => {
+    const drop = () => img.remove();
+    img.addEventListener("error", drop, { once: true });
+    if (img.complete && img.naturalWidth === 0) drop();
+  });
 }

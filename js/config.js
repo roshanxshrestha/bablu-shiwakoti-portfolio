@@ -24,6 +24,7 @@ export const CONFIG = deepFreeze({
     credentials: csvByGid("111260124"),
     coaching: csvByGid("1104620339"),
     media: csvByGid("650453827"),
+    affiliations: csvByGid("837697409"), // columns: name, role, logo_url
   },
   FORMSPREE_ENDPOINT: "https://formspree.io/f/mdezevqq",
   IMAGEKIT_TRANSFORM: {

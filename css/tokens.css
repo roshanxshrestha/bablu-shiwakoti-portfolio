@@ -51,6 +51,20 @@
     --header-h: 4.5rem;
     --container-max: 78rem;
     /* includes the side padding */
+
+    /* Semantic tokens: same look as before in light; the dark block below remaps them */
+    color-scheme: light;
+    --card: var(--paper);
+    --elevated: var(--paper);
+    --well: var(--surface);
+    --section-alt: var(--surface);
+    --rule-strong: var(--ink);
+    --field-border: #8A8A8A;
+    --header-bg: var(--paper);
+    --accent-text: var(--crimson);
+    --on-accent: #FFFFFF;
+    --belt-black: #111315;
+    --belt-outline: transparent;
 }
 
 @media (min-width: 48rem) {
@@ -59,5 +73,61 @@
         --text-h1: clamp(3.75rem, 11vw, 8.5rem);
         --text-h2: clamp(2.75rem, 5vw, 3.5rem);
         --leading-body: 1.65;
+    }
+}
+
+/* Dark theme: Dobok Obsidian and Championship Gold. Applied with data-theme="dark" on <html>. */
+[data-theme="dark"] {
+    color-scheme: dark;
+    --paper: #0D0F12;
+    --surface: #15191E;
+    --card: #15191E;
+    --elevated: #1E232A;
+    --well: #1E232A;
+    --section-alt: #0D0F12;
+    --ink: #F3F4F6;
+    --slate: #9CA3AF;
+    --color-detail: #9CA3AF;
+    --line: #272D36;
+    --border-soft: #272D36;
+    --border-firm: #3A424E;
+    --rule-strong: #3A424E;
+    --field-border: #6B7280;
+    --crimson: #E11D48;
+    --crimson-dark: #BE123C;
+    --accent-text: #FB7185;
+    --on-accent: #FFFFFF;
+    --gold: #D4AF37;
+    --blue: #60A5FA;
+    --header-bg: rgba(13, 15, 18, .82);
+    --stats-bg: #15191E;
+    --stats-label: #9CA3AF;
+    --stats-rule: rgba(255, 255, 255, .12);
+    --belt-outline: #4B5563;
+    /* hairline so the black belt bar stands out on obsidian */
+    --shadow-hover: 0 2px 4px rgba(0, 0, 0, .4), 0 18px 36px -16px rgba(0, 0, 0, .75);
+    --shadow-frame: 0 24px 48px -24px rgba(0, 0, 0, .7);
+}
+
+/* Smooth theme change: body always; every other element only while the toggle fades colors */
+body {
+    transition: background-color .25s ease, color .25s ease;
+}
+
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+    transition: background-color .25s ease, color .25s ease, border-color .25s ease, box-shadow .25s ease, fill .25s ease, stroke .25s ease !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body {
+        transition: none;
+    }
+
+    html.theme-switching *,
+    html.theme-switching *::before,
+    html.theme-switching *::after {
+        transition: none !important;
     }
 }
