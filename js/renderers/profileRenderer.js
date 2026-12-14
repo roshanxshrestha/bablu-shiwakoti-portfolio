@@ -25,6 +25,109 @@ const ICONS = {
   ),
 };
 
+/** Social platforms. Sheet keys may be "facebook", "Facebook URL", "social_facebook_link", etc. */
+const SOCIALS = [
+  {
+    id: "facebook",
+    label: "Facebook",
+    aliases: ["fb"],
+    icon: '<path d="M14 21v-8h3l.5-4H14V7c0-1 .5-2 2-2h2V2h-3c-3 0-5 2-5 5v2H7v4h3v8"/>',
+  },
+  {
+    id: "instagram",
+    label: "Instagram",
+    aliases: ["ig"],
+    icon: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.500 6.500h.01"/>',
+  },
+  {
+    id: "youtube",
+    label: "YouTube",
+    aliases: ["yt"],
+    icon: '<rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/>',
+  },
+  {
+    id: "linkedin",
+    label: "LinkedIn",
+    aliases: [],
+    icon: '<path d="M5 10v9M5 6.500v.01M10 19v-9M10 13a3.500 3.500 0 0 1 7 0v6"/>',
+  },
+  {
+    id: "tiktok",
+    label: "TikTok",
+    aliases: ["tik_tok"],
+    icon: '<path d="M14 3v11a3.500 3.500 0 1 1-3.500-3.500M14 3c.4 2.500 2.200 4.300 5 4.600"/>',
+  },
+  {
+    id: "x",
+    label: "X (Twitter)",
+    aliases: ["twitter", "x_twitter"],
+    icon: '<path d="M5 4l14 16M19 4 5 20"/>',
+  },
+];
+const PLACEHOLDER =
+  /(your[\s_-]?(name|page|handle|username|url|link|profile)|example\.|placeholder|paste|todo|tbd|username|xxx)/i;
+
+/** "Facebook URL" / "social_facebook_link" -> "facebook". */
+const socialKey = (key) =>
+  String(key)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "_")
+    .replace(/^_+|_+$/g, "")
+    .replace(/^(social|follow)_/, "")
+    .replace(/_(url|link|profile|page|handle|account)$/, "");
+
+/** A real absolute http(s) profile URL, or '' for blanks, placeholders, relative links and bare domains. */
+function socialUrl(value) {
+  const text = String(value ?? "").trim();
+  if (!/^https?:\/\//i.test(text) || PLACEHOLDER.test(text)) return "";
+  try {
+    const url = new URL(text);
+    const real =
+      url.hostname.includes(".") &&
+      !/^(localhost|127\.)/.test(url.hostname) &&
+      (url.pathname.length > 1 || url.search);
+    return real ? text : "";
+  } catch {
+    return "";
+  }
+}
+
+/**
+ * Social links found in the Profile data, in a fixed platform order.
+ * @param {Record<string,string>} profile
+ * @returns {Array<{id:string, label:string, icon:string, url:string}>}
+ */
+export function socialLinks(profile = {}) {
+  const found = new Map();
+  Object.entries(profile).forEach(([key, value]) => {
+    const base = socialKey(key);
+    const item = SOCIALS.find((s) => s.id === base || s.aliases.includes(base));
+    const url = item ? socialUrl(value) : "";
+    if (url && !found.has(item.id)) found.set(item.id, url);
+  });
+  return SOCIALS.filter((s) => found.has(s.id)).map((s) => ({
+    ...s,
+    url: found.get(s.id),
+  }));
+}
+
+/** Fills every [data-social] list; with no valid URLs the list stays hidden and takes no space. */
+function renderSocial(profile) {
+  const links = socialLinks(profile);
+  qsa("[data-social]").forEach((list) => {
+    list.hidden = !links.length;
+    list.innerHTML = links
+      .map(
+        (
+          s,
+        ) => `<li><a href="${escapeHTML(s.url)}" target="_blank" rel="noopener noreferrer"
+      aria-label="${escapeHTML(s.label)} (opens in a new tab)" title="${escapeHTML(s.label)}">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${s.icon}</svg></a></li>`,
+      )
+      .join("");
+  });
+}
+
 /** First non-empty value among alternative sheet keys. */
 const pick = (p, ...keys) => keys.map((k) => p[k]).find(Boolean) ?? "";
 
@@ -161,17 +264,6 @@ function renderContact(p) {
     a.hidden = !whatsapp;
     if (whatsapp) a.href = whatsapp;
   });
-
-  qsa(".social a").forEach((a) => {
-    const url = safeUrl(p[a.getAttribute("aria-label").toLowerCase()]);
-    a.closest("li").hidden = !url;
-    if (url)
-      Object.assign(a, {
-        href: url,
-        target: "_blank",
-        rel: "noopener noreferrer",
-      });
-  });
 }
 
 /**
@@ -186,8 +278,8 @@ export function renderProfile(profile = {}, stats = []) {
     qsa(".hero [data-whatsapp], .dojang [data-whatsapp], .fab").forEach((a) => {
       a.hidden = true;
     });
-    qsa(".social li").forEach((li) => {
-      li.hidden = true;
+    qsa("[data-social]").forEach((list) => {
+      list.hidden = true;
     });
     const portrait = qs(".hero .portrait");
     if (portrait) setPhoto(portrait, "", name);
@@ -196,5 +288,6 @@ export function renderProfile(profile = {}, stats = []) {
   renderHero(profile, name);
   renderAbout(profile, name);
   renderContact(profile);
+  renderSocial(profile);
   setText(".site-footer p", `© ${new Date().getFullYear()} ${name}`);
 }
