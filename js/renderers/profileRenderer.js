@@ -239,21 +239,32 @@ function renderAbout(p, name) {
   }
 }
 
+const FALLBACK_EMAIL = "hi@bablushiwakoti.com.np";
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 function renderContact(p) {
   setText(".dojang h3", p.dojang_name);
   const [address, links] = qsa(".dojang > p");
   const place = p.address || p.location;
   if (address && place) address.textContent = place;
-  if (links && (p.phone || p.email)) {
+  // The Profile tab's email row wins when it holds a valid address; otherwise the site address is used.
+  const email = EMAIL_RE.test(String(p.email ?? "").trim())
+    ? String(p.email).trim()
+    : FALLBACK_EMAIL;
+  if (links) {
     const dial = String(p.phone ?? "").replace(/[^\d+]/g, "");
     links.innerHTML = [
       dial && `<a href="tel:${escapeHTML(dial)}">${escapeHTML(p.phone)}</a>`,
-      p.email &&
-        `<a href="mailto:${escapeHTML(encodeURI(p.email))}">${escapeHTML(p.email)}</a>`,
+      `<a data-email href="mailto:${escapeHTML(encodeURI(email))}">${escapeHTML(email)}</a>`,
     ]
       .filter(Boolean)
       .join("<br>");
   }
+  qsa("[data-email]").forEach((a) => {
+    // footer and any other email link stay in step
+    a.href = `mailto:${encodeURI(email)}`;
+    a.textContent = email;
+  });
 
   const whatsapp = buildWhatsAppUrl(whatsappNumber(p), p.whatsapp_message);
   if (!whatsapp)

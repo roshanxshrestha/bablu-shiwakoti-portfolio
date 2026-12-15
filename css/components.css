@@ -40,7 +40,8 @@ h2 {
     width: 9rem;
     height: .75rem;
     margin-top: var(--space-1);
-    background: repeating-linear-gradient(90deg, var(--gold) 0 4px, var(--belt-black) 4px 10px) right .75rem top / 3rem 100% no-repeat, var(--belt-black);
+    /* 6th Dan: six 4px gold bars, 6px apart (54px in all), 12px in from the belt's end */
+    background: repeating-linear-gradient(90deg, var(--gold) 0 4px, transparent 4px 10px) right .75rem top .125rem / 54px calc(100% - .25rem) no-repeat, var(--belt-black);
     box-shadow: 0 0 0 1px var(--belt-outline);
 }
 
@@ -988,6 +989,23 @@ h2 {
     font-weight: 500;
 }
 
+.dojang a[data-email] {
+    font-size: 1rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.footer-email {
+    color: var(--ink);
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.dojang>p a:hover,
+.footer-email:hover {
+    text-decoration-color: var(--accent-text);
+}
+
 .social {
     display: flex;
     flex-wrap: wrap;
@@ -1211,7 +1229,7 @@ h2 {
 .loader__belt span {
     display: block;
     height: 100%;
-    background: repeating-linear-gradient(90deg, var(--gold) 0 4px, var(--belt-black) 4px 10px) right .75rem top / 3rem 100% no-repeat, var(--belt-black);
+    background: repeating-linear-gradient(90deg, var(--gold) 0 4px, transparent 4px 10px) right .75rem top .125rem / 54px calc(100% - .25rem) no-repeat, var(--belt-black);
     box-shadow: 0 0 0 1px var(--belt-outline);
 }
 

@@ -21,7 +21,7 @@ function setTheme(theme) {
 }
 
 /**
- * Center of the hero's 5th Dan belt, or null when it is off screen or hidden.
+ * Center of the hero's 6th Dan belt, or null when it is off screen or hidden.
  * The belt is the ::after bar of ".hero .eyebrow": a block at the bottom-left of that element,
  * so its box is measured from the element's rect plus the pseudo-element's computed size.
  */
