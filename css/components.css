@@ -989,20 +989,27 @@ h2 {
     font-weight: 500;
 }
 
-.dojang a[data-email] {
+.dojang a[data-email],
+.dojang a[data-phone] {
     font-size: 1rem;
     font-weight: 600;
     overflow-wrap: anywhere;
 }
 
-.footer-email {
+.footer-contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem 1.25rem;
+}
+
+.footer-contact a {
     color: var(--ink);
     font-weight: 500;
     overflow-wrap: anywhere;
 }
 
 .dojang>p a:hover,
-.footer-email:hover {
+.footer-contact a:hover {
     text-decoration-color: var(--accent-text);
 }
 

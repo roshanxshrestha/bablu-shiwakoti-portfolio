@@ -1,0 +1,10 @@
+/* TEAM */
+Designer and developer: Roshan Shrestha
+Site: https://stharoshan.com.np/
+
+/* SITE */
+Website: https://bablushiwakoti.com.np/
+Last update: 2026/12/16
+Standards: HTML5, CSS3, ES modules
+Approach: vanilla HTML, CSS and JavaScript, no build tools
+Data: Google Sheets (published CSV), ImageKit images, Formspree contact form

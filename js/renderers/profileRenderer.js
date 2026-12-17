@@ -132,8 +132,21 @@ function renderSocial(profile) {
 const pick = (p, ...keys) => keys.map((k) => p[k]).find(Boolean) ?? "";
 
 /** The WhatsApp number from the Profile tab, whichever key the sheet uses. */
-export const whatsappNumber = (p = {}) =>
-  pick(p, "whatsapp", "whatsapp_number", "phone");
+/** Site contact details, used until (or unless) the Profile tab supplies valid ones. */
+const DEFAULT_CONTACT = {
+  phone: "+977 9841062274",
+  whatsapp: "9779841062274",
+  email: "hi@bablushiwakoti.com.np",
+};
+const digits = (value) => String(value ?? "").replace(/\D/g, "");
+
+/** The WhatsApp number from the Profile tab (whatsapp, whatsapp_number or phone), else the default. */
+export const whatsappNumber = (p = {}) => {
+  const value = pick(p, "whatsapp", "whatsapp_number", "phone");
+  return digits(value).length >= 8 && !/x{2,}/i.test(value)
+    ? value
+    : DEFAULT_CONTACT.whatsapp;
+};
 
 /** Sets text only when the sheet has a value, so static fallback copy survives. */
 const setText = (selector, value) => {
@@ -239,7 +252,6 @@ function renderAbout(p, name) {
   }
 }
 
-const FALLBACK_EMAIL = "hi@bablushiwakoti.com.np";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 function renderContact(p) {
@@ -247,33 +259,38 @@ function renderContact(p) {
   const [address, links] = qsa(".dojang > p");
   const place = p.address || p.location;
   if (address && place) address.textContent = place;
-  // The Profile tab's email row wins when it holds a valid address; otherwise the site address is used.
+  // Each value comes from the Profile tab when it is usable, otherwise from the site defaults.
+  const sheetPhone = String(p.phone ?? "").trim();
+  const phone =
+    digits(sheetPhone).length >= 7 && !/x{2,}/i.test(sheetPhone)
+      ? sheetPhone
+      : DEFAULT_CONTACT.phone;
+  const dial = phone.replace(/[^\d+]/g, "");
   const email = EMAIL_RE.test(String(p.email ?? "").trim())
     ? String(p.email).trim()
-    : FALLBACK_EMAIL;
+    : DEFAULT_CONTACT.email;
   if (links) {
-    const dial = String(p.phone ?? "").replace(/[^\d+]/g, "");
     links.innerHTML = [
-      dial && `<a href="tel:${escapeHTML(dial)}">${escapeHTML(p.phone)}</a>`,
+      `<a data-phone href="tel:${escapeHTML(dial)}">${escapeHTML(phone)}</a>`,
       `<a data-email href="mailto:${escapeHTML(encodeURI(email))}">${escapeHTML(email)}</a>`,
-    ]
-      .filter(Boolean)
-      .join("<br>");
+    ].join("<br>");
   }
+  qsa("[data-phone]").forEach((a) => {
+    // footer and contact stay in step
+    a.href = `tel:${dial}`;
+    a.textContent = phone;
+  });
   qsa("[data-email]").forEach((a) => {
-    // footer and any other email link stay in step
     a.href = `mailto:${encodeURI(email)}`;
     a.textContent = email;
   });
 
-  const whatsapp = buildWhatsAppUrl(whatsappNumber(p), p.whatsapp_message);
-  if (!whatsapp)
-    logger.warn(
-      "No usable WhatsApp number in Profile (keys: whatsapp, whatsapp_number, phone); WhatsApp buttons hidden.",
-    );
+  const whatsapp =
+    buildWhatsAppUrl(whatsappNumber(p), p.whatsapp_message) ||
+    `https://wa.me/${DEFAULT_CONTACT.whatsapp}`;
   qsa(".hero [data-whatsapp], .dojang [data-whatsapp], .fab").forEach((a) => {
-    a.hidden = !whatsapp;
-    if (whatsapp) a.href = whatsapp;
+    a.hidden = false;
+    a.href = whatsapp;
   });
 }
 
@@ -284,11 +301,8 @@ function renderContact(p) {
 export function renderProfile(profile = {}, stats = []) {
   const name = profile.full_name || "Bablu Shiwakoti";
   renderStats(stats);
-  // An empty profile means the tab failed or is blank: keep the static page.
+  // An empty profile means the tab failed or is blank: keep the static page and its contact details.
   if (!Object.keys(profile).length) {
-    qsa(".hero [data-whatsapp], .dojang [data-whatsapp], .fab").forEach((a) => {
-      a.hidden = true;
-    });
     qsa("[data-social]").forEach((list) => {
       list.hidden = true;
     });
